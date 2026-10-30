@@ -1,6 +1,4 @@
-SYSTEM_NAME = "A.L.F.R.E.D."
-SYSTEM_STATUS = "Online"
-
+from core.config import SYSTEM_STATUS
 
 def get_system_status():
     return SYSTEM_STATUS
