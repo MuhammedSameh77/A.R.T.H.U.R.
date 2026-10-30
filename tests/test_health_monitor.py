@@ -74,3 +74,18 @@ def test_disk_critical_threshold():
 
     assert report["disk"] == "Critical"
     assert report["overall"] == "Critical"
+
+
+def test_critical_status_takes_priority_over_warning():
+    metrics = {
+        "cpu_usage": 80,
+        "memory_usage": 95,
+        "disk_usage": 50
+    }
+
+    report = assess_system_health(metrics)
+
+    assert report["cpu"] == "Warning"
+    assert report["memory"] == "Critical"
+    assert report["disk"] == "Normal"
+    assert report["overall"] == "Critical"

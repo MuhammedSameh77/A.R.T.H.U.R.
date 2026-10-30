@@ -68,3 +68,25 @@ def test_warning_component_has_warning_message():
 
     assert cpu["status"] == "Warning"
     assert "exceeded" in cpu["message"]
+
+
+def test_critical_component_has_critical_message():
+    metrics = {
+        "cpu_usage": 95,
+        "memory_usage": 40,
+        "disk_usage": 50
+    }
+
+    health = {
+        "cpu": "Critical",
+        "memory": "Normal",
+        "disk": "Normal",
+        "overall": "Critical"
+    }
+
+    report = build_diagnostic_report(metrics, health)
+
+    cpu = report["components"][0]
+
+    assert cpu["status"] == "Critical"
+    assert "critically high" in cpu["message"]

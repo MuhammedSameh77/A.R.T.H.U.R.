@@ -33,3 +33,12 @@ def test_overall_health_has_valid_status():
     overall = report["health_assessment"]["overall"]
 
     assert overall in ["Healthy", "Warning", "Critical"]
+
+
+def test_diagnostic_report_matches_health_assessment():
+    report = run_system_diagnostics()
+
+    assert (
+        report["diagnostic_report"]["overall_health"]
+        == report["health_assessment"]["overall"]
+    )
