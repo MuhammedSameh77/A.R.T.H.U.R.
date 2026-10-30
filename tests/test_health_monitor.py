@@ -49,3 +49,28 @@ def test_multiple_warnings():
     report = assess_system_health(metrics)
 
     assert report["overall"] == "Warning"
+
+
+def test_cpu_warning_threshold():
+    metrics = {
+        "cpu_usage": 75,
+        "memory_usage": 40,
+        "disk_usage": 50
+    }
+
+    report = assess_system_health(metrics)
+
+    assert report["cpu"] == "Warning"
+
+
+def test_disk_critical_threshold():
+    metrics = {
+        "cpu_usage": 20,
+        "memory_usage": 40,
+        "disk_usage": 95
+    }
+
+    report = assess_system_health(metrics)
+
+    assert report["disk"] == "Critical"
+    assert report["overall"] == "Critical"
