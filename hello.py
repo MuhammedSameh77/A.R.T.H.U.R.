@@ -1,4 +1,5 @@
-from core.system_info import SYSTEM_NAME, get_system_status
+from core.config import SYSTEM_NAME
+from core.system_info import get_system_status
 
 print("Welcome to", SYSTEM_NAME)
 print("1. Check system status")

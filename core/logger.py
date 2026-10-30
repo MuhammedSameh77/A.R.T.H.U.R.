@@ -1,11 +1,12 @@
 import logging
 from pathlib import Path
 
+
 def setup_logger():
     log_directory = Path(__file__).resolve().parent.parent / "logs"
     log_directory.mkdir(exist_ok=True)
 
-    log_file = log_directory / "alfred.log"
+    log_file = log_directory / "arthur.log"
 
     logging.basicConfig(
         level=logging.DEBUG,
@@ -17,4 +18,4 @@ def setup_logger():
         ]
     )
 
-    return logging.getLogger("A.L.F.R.E.D.")
+    return logging.getLogger("A.R.T.H.U.R.")

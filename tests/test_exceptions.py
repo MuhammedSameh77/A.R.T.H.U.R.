@@ -1,22 +1,22 @@
 from core.exceptions import (
-    AlfredError,
+    ArthurError,
     AIEngineError,
     ConfigurationError,
-    AlfredMemoryError,
+    ArthurMemoryError,
 )
 
 
-def test_alfred_error_inherits_from_exception():
-    assert issubclass(AlfredError, Exception)
+def test_arthur_error_inherits_from_exception():
+    assert issubclass(ArthurError, Exception)
 
 
-def test_ai_engine_error_inherits_from_alfred_error():
-    assert issubclass(AIEngineError, AlfredError)
+def test_ai_engine_error_inherits_from_arthur_error():
+    assert issubclass(AIEngineError, ArthurError)
 
 
-def test_configuration_error_inherits_from_alfred_error():
-    assert issubclass(ConfigurationError, AlfredError)
+def test_configuration_error_inherits_from_arthur_error():
+    assert issubclass(ConfigurationError, ArthurError)
 
 
-def test_alfred_memory_error_inherits_from_alfred_error():
-    assert issubclass(AlfredMemoryError, AlfredError)
+def test_arthur_memory_error_inherits_from_arthur_error():
+    assert issubclass(ArthurMemoryError, ArthurError)

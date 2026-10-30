@@ -1,14 +1,14 @@
-class AlfredError(Exception):
+class ArthurError(Exception):
     pass
 
 
-class AIEngineError(AlfredError):
+class AIEngineError(ArthurError):
     pass
 
 
-class ConfigurationError(AlfredError):
+class ConfigurationError(ArthurError):
     pass
 
 
-class AlfredMemoryError(AlfredError):
+class ArthurMemoryError(ArthurError):
     pass
