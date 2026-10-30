@@ -1,3 +1,4 @@
+
 # A.R.T.H.U.R.
 
 ### Adaptive Reasoning, Thinking, Human Understanding and Response
@@ -102,36 +103,130 @@ The architecture prioritizes extensibility, privacy, local processing where prac
 
 ## Current Implementation
 
-The initial foundation currently includes:
+The initial Core Foundation includes:
 
-- Python project structure.
-- Centralized configuration.
-- System status reporting.
-- Logging to terminal and file.
+### Configuration
+- Centralized system configuration.
+- System identity and version management.
+- Configurable CPU, memory, and disk health thresholds.
+
+### System Monitoring
+- CPU usage monitoring.
+- Memory usage and available memory monitoring.
+- Disk usage and available storage monitoring.
+- Operating system and processor information.
+
+### Health Assessment
+- Normal, Warning, and Critical component classifications.
+- Configurable warning and critical thresholds.
+- Overall system health assessment.
+
+### Diagnostic Reporting
+- Structured diagnostic reports.
+- Component-specific measurements and health statuses.
+- Human-readable diagnostic explanations.
+- Unified diagnostic workflow.
+
+### Logging and Error Handling
+- Terminal and file logging.
 - Custom exception hierarchy.
 - Centralized error handling.
+- Startup logging and diagnostic execution.
+
+### Testing
 - Automated tests using pytest.
+- Tests covering exception handling, health assessment, diagnostic reporting, and error handling.
 
 ## Technology Stack
 
-Current:
-- Python 3.10+
-- Git and GitHub
-- pytest
+### Current Technologies
 
-Planned technologies will be selected as the architecture develops, with consideration for hardware compatibility and available resources.
+- Python 3.10+
+- psutil
+- pytest
+- Git and GitHub
+
+### Planned Technologies
+
+Additional technologies will be selected as the architecture develops, with consideration for hardware compatibility, performance, security, and available resources.
 
 ## Development Environment
 
 The initial development environment uses:
 
-- Windows 11
-- Python 3.10.11
-- 16 GB RAM
-- Intel integrated graphics
-- Local virtual environment
+- Operating System: Windows 11
+- Python: 3.10.11
+- RAM: 16 GB
+- GPU: Intel integrated graphics
+- Development Environment: Visual Studio Code
+- Version Control: Git and GitHub
+- Virtual Environment: Python venv
 
 The project aims to support a hybrid approach combining local processing with optional cloud-based intelligence.
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.10 or newer.
+- Git.
+- Visual Studio Code (recommended).
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/MuhammedSameh77/A.R.T.H.U.R..git
+cd A.R.T.H.U.R.
+```
+
+### 2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### 3. Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+### 4. Install Dependencies
+
+For normal operation:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+For development and testing:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+```
+
+### 5. Run ARTHUR
+
+```powershell
+python main.py
+```
+
+### 6. Run Automated Tests
+
+```powershell
+python -m pytest
+```
+
+## Dependency Management
+
+ARTHUR uses two dependency files:
+
+- `requirements.txt`: Runtime dependencies required by the application.
+- `requirements-dev.txt`: Development and testing dependencies, including the runtime requirements.
+
+The project uses a virtual environment to isolate its Python dependencies from the system-wide Python installation.
 
 ## Security Principles
 
@@ -149,9 +244,11 @@ Security considerations include:
 
 ARTHUR is currently in its early development stage.
 
-The initial foundation has been established, and development is progressing incrementally toward a complete integrated AI platform.
+The initial foundation has been established, including system monitoring, health assessment, structured diagnostic reporting, logging, error handling, and automated testing.
 
-This is a long-term project focused on building a reliable, extensible, and genuinely useful personal intelligence system.
+Development is progressing incrementally toward a complete integrated AI platform.
+
+This is a long-term project focused on building a reliable, extensible, secure, and genuinely useful personal intelligence system.
 
 ---
 
