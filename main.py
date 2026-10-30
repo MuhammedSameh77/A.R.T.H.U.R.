@@ -11,25 +11,28 @@ def main():
     logger = setup_logger()
 
     try:
-        logger.info(f"{SYSTEM_NAME} is starting.")
-        logger.info(f"Version: {SYSTEM_VERSION}")
-        logger.info(f"System status: {get_system_status()}")
-        logger.debug(f"Debug mode: {DEBUG_MODE}")
+        logger.info("%s is starting.", SYSTEM_NAME)
+        logger.info("Version: %s", SYSTEM_VERSION)
+        logger.info("System status: %s", get_system_status())
+        logger.debug("Debug mode: %s", DEBUG_MODE)
 
         logger.info("Running system diagnostics...")
 
-        diagnostic_report = run_system_diagnostics()
-
-        logger.info("System metrics: %s", diagnostic_report["system_metrics"])
-        logger.info(
-            "Health assessment: %s",
-            diagnostic_report["health_assessment"]
-        )
+        diagnostic_result = run_system_diagnostics()
 
         logger.info(
             "Overall system health: %s",
-            diagnostic_report["health_assessment"]["overall"]
+            diagnostic_result["diagnostic_report"]["overall_health"]
         )
+
+        for component in diagnostic_result["diagnostic_report"]["components"]:
+            logger.info(
+                "%s: %.1f%% | %s | %s",
+                component["name"],
+                component["value"],
+                component["status"],
+                component["message"]
+            )
 
     except ArthurError as error:
         handle_error(error, logger)
